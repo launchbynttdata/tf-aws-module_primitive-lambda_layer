@@ -1,1 +1,0 @@
-../../scripts/layer_folder_from_requirements.sh

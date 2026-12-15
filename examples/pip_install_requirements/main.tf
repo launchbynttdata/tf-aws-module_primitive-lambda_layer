@@ -19,7 +19,7 @@ resource "null_resource" "layer_folder_generation" {
     replace_triggered_by = [terraform_data.requirements_txt_md5sum]
   }
   provisioner "local-exec" {
-    command = "./layer_folder_from_requirements.sh ${var.requirements_txt_location} ./lambda_layer"
+    command = "${path.module}/../../scripts/layer_folder_from_requirements.sh ${var.requirements_txt_location} ./lambda_layer"
   }
 }
 
