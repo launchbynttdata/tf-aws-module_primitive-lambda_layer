@@ -23,7 +23,7 @@ resource "null_resource" "layer_folder_generation" {
     replace_triggered_by = [terraform_data.pyproject_toml_md5sum, terraform_data.pyproject_path]
   }
   provisioner "local-exec" {
-    command = "./layer_folder_from_pyproject.sh ${var.pyproject_path} ./lambda_layer"
+    command = "${path.module}/../../scripts/layer_folder_from_pyproject.sh ${var.pyproject_path} ./lambda_layer"
   }
 }
 
